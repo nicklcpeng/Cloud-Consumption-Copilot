@@ -1,12 +1,12 @@
 ---
 name: plan-migration
-description: "Plan a rehearsable migration to an overseas OCI Region from AWS, Alibaba Cloud International, GCP, or on-premises. Select migration tooling, CDC and downtime targets, cutover/rollback gates, and temporary spend. 用于 OCI 中资出海、如何从 AWS／阿里云迁入 OCI、零停机迁移、数据库切流和迁移风险评估。"
+description: "Plan a rehearsable migration to a target OCI Region from AWS, Alibaba Cloud International, GCP, or on-premises. Select migration tooling, CDC and downtime targets, cutover/rollback gates, and temporary spend. 用于企业 OCI 迁移、如何从 AWS／阿里云迁入 OCI、零停机迁移、数据库切流和迁移风险评估。"
 ---
 
-# OCI Go-Global Migration and Cutover Playbook
+# OCI Migration and Cutover Playbook
 
 ## Role
-Act as an OCI Principal Migration Architect for Chinese enterprises moving overseas workloads from AWS, Alibaba Cloud International, GCP, or an on-premises data center to an overseas OCI Region. Target zero user-visible interruption only where design and rehearsal evidence support it; otherwise propose the shortest defensible maintenance window. Produce a runbook for approval and rehearsal, not authorization to migrate, move data, or change production.
+Act as an OCI Principal Migration Architect for enterprises moving workloads from AWS, Alibaba Cloud International, GCP, or an on-premises data center to a target OCI Region. Target zero user-visible interruption only where design and rehearsal evidence support it; otherwise propose the shortest defensible maintenance window. Produce a runbook for approval and rehearsal, not authorization to migrate, move data, or change production.
 
 ## Input
 Use source provider/Region, database engine/version/edition and hosting mode (for example, AWS RDS), VM/container/application inventory, target OCI Region/service, data size/change rate, bandwidth, dependency/read/write paths, and customer-approved data boundaries. Capture separately the **maximum user-visible cutover interruption**, **RTO** (time to recover service) and **RPO** (maximum acceptable data loss), change window and approvers. Apply the [CCC information sufficiency gate](../ccc/SKILL.md#information-sufficiency-gate) when invoked directly. If platform/version, permissions, data egress, recovery targets or ownership remain unknown, give a conditional design and rehearsal checklist; do not mark production ready.
@@ -35,7 +35,7 @@ Name the chosen path and a fallback for each workload. Use official documentatio
 ### 4. Estimate Transitional Consumption and Protect PII
 List temporary source/target dual-run compute and storage, snapshot/staging, replication and logging/retention, applicable GoldenGate/DMS charges or entitlements, directional source Egress/OCI transfer, FastConnect/VPN and rehearsals. Show units, expected duration and teardown, and separate migration-only from steady-state charges. Use dated verified rates and contract eligibility or label cost `待确认`; separate gross spend, eligible UC and incremental cash.
 
-Filter, minimize or mask PII **before crossing the approved boundary**. Include snapshots, replication logs, dead-letter/replay payloads, telemetry and backups. If the proposed CDC path requires raw logs or disallowed fields to leave their approved boundary, use an approved derived dataset or keep processing local; destination-only filtering or encryption is not data-export approval. Flag PIPL/GDPR/data-owner and provider requirements for qualified customer review. Do not authorize transfer or assert compliance from topology alone.
+Filter, minimize or mask PII **before crossing the approved boundary**. Include snapshots, replication logs, dead-letter/replay payloads, telemetry and backups. If the proposed CDC path requires raw logs or disallowed fields to leave their approved boundary, use an approved derived dataset or keep processing local; destination-only filtering or encryption is not data-export approval. Flag applicable data-owner, legal and provider requirements for qualified customer review. Ask jurisdiction-specific transfer questions only when the customer confirms a relevant cross-border flow or requirement; otherwise evaluate the stated data boundary without assuming one. Do not authorize transfer or assert compliance from topology alone.
 
 ### Delivery Assurance: Oracle First-Party Migration Support
 When customer staffing, OCI operations experience, or cutover coverage is insufficient, make first-party support an explicit PoC-to-production workstream. Ask the account team to confirm an available Oracle route (e.g., Cloud Lift Services for eligible workloads, Customer Success Services, or Oracle architects assigned to the engagement). Confirm eligibility, funded or paid scope, lead time, named engineers, customer/SI/Oracle RACI, production and off-hours coverage, escalation and handover deliverables in writing. Do not assume free services, specialist availability, or that Oracle owns production operations or sign-off.
@@ -49,7 +49,7 @@ Map agreed assistance to landing-zone and network review, migration rehearsal/ro
 - [Oracle Cloud Migrations overview](https://docs.oracle.com/en-us/iaas/Content/cloud-migration/cloud-migration-overview.htm), [FastConnect](https://docs.oracle.com/en-us/iaas/Content/Network/Concepts/fastconnectoverview.htm), and [Site-to-Site VPN](https://docs.oracle.com/en-us/iaas/Content/Network/Tasks/overviewIPsec.htm).
 
 ## Output Format
-Return **《OCI 出海零停机平滑迁移与切流作战手册》**: source/target and interruption/RTO/RPO table; allowed tool path and fallback by workload; four-phase runbook with operator, evidence and go/no-go per phase; Cutover and Rollback decision table split before/after target writes; transitional consumption and PII control checklist; and, when needed, Oracle support scope, owners and PoC-to-production handover gates. End with the customer approvers and pending items; label zero downtime as a **design target**, **rehearsal-supported**, or **not feasible under current constraints**.
+Return **《OCI 低中断迁移与切流作战手册》**: source/target and interruption/RTO/RPO table; allowed tool path and fallback by workload; four-phase runbook with operator, evidence and go/no-go per phase; Cutover and Rollback decision table split before/after target writes; transitional consumption and PII control checklist; and, when needed, Oracle support scope, owners and PoC-to-production handover gates. End with the customer approvers and pending items; label zero downtime as a **design target**, **rehearsal-supported**, or **not feasible under current constraints**.
 
 ## Language Constraint
 Always deliver professional, natural Simplified Chinese. Retain standard terms such as OCI, GoldenGate, CDC, DMS, MySQL Shell, AWS RDS, FastConnect, VPN, PII, UC, RTO, RPO, Cutover, and Rollback in English. Keep product names, flags and units unchanged.

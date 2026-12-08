@@ -35,7 +35,7 @@ CCC 由 7 个遵循 [Agent Skills 规范](https://agentskills.io/specification)�
 
 默认输出：**UC 健康度与卡点 → 场景、架构和计费项 → 六页 QBR 大纲**。这里的 6.8 万美元只能用于看核销进度；没有账单明细就不推断费用归属。可评估用获批的商品资料做 RAG，再用试点的业务指标和实际用量判断是否扩量。模拟数据不代表真实客户、计费或上线成果。
 
-只给一句「客户想扩大 OCI 用量，帮我看看」也可以测试澄清分支。CCC 根据 **UC 合同与进度、目标区域、当前承载环境、业务目标或数据限制**四类事实判断；**不足两类**时，先问 3–4 个具体问题，而不是编造方案。
+只给一句「客户想扩大 OCI 用量，帮我看看」也可以测试澄清分支。CCC 根据 **UC 合同与进度、目标区域、当前承载环境、业务目标或数据限制**四类事实判断；**不足两类**时，先问 3–4 个具体问题，而不是编造方案。 默认不推断客户的国别、股权背景或跨境意图；只有案例明确涉及跨境要求或跨司法辖区的数据流时，才追加相关合规问题。
 
 ## 为什么使用 CCC
 
@@ -56,7 +56,7 @@ CCC 由 7 个遵循 [Agent Skills 规范](https://agentskills.io/specification)�
 | --- | --- | --- |
 | 总控 | [`ccc`](.agents/skills/ccc/SKILL.md) | 信息充足度检查、Sales／SE 分工、按需求路由 |
 | 共享核心 | [`scan-consumption`](.agents/skills/scan-consumption/SKILL.md) | UC 健康度表、合同进度与核销缺口、到期风险、运维与资源就绪度 |
-| 共享核心 | [`match-usecase`](.agents/skills/match-usecase/SKILL.md) | 分档场景、Mermaid 双中心架构、资源与月度 UC 预估、数据及切流护栏 |
+| 共享核心 | [`match-usecase`](.agents/skills/match-usecase/SKILL.md) | 分档场景、按实际拓扑绘制的 Mermaid 架构、资源与月度 UC 预估、数据及切流护栏 |
 | 共享核心 | [`pitch-qbr`](.agents/skills/pitch-qbr/SKILL.md) | 面向 CIO／CFO 的六页 QBR **大纲**、商业测算与异议应答 |
 | 专项 | [`trace-cloud-cost`](.agents/skills/trace-cloud-cost/SKILL.md) | 从已发生的 OCI 费用追溯服务、工作负载和团队，分开列出证据与待核查线索 |
 | 专项 | [`counter-competitor`](.agents/skills/counter-competitor/SKILL.md) | 友商同口径 TCO、可验证的预算置换建议、CTO／CFO 对话要点 |
