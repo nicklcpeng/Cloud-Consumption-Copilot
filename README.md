@@ -1,8 +1,8 @@
 # Cloud Consumption Copilot (CCC)
 
-**面向 OCI Sales 与 Solution Engineer（SE）的中资企业出海云消费副驾驶。** CCC 把客户需求、合同进度和账单明细转化为消耗诊断、工作负载方案和决策建议，帮助团队判断：现有消耗花在哪，新增消耗从哪来，什么证据支持扩大用量。
+**面向所有企业的 OCI 云消耗分析与规划助手，供 Sales 与 Solution Engineer（SE）协作使用。** CCC 把客户需求、合同进度和账单明细转化为消耗诊断、工作负载方案和决策建议，帮助团队判断：现有消耗花在哪，新增消耗从哪来，什么证据支持扩大用量。
 
-*An Agent Skills suite for OCI Sales and Solution Engineers to explain current spend, identify valuable workloads, and decide when to scale.*
+*An Agent Skills suite for OCI Sales and Solution Engineers to help enterprises explain current spend, identify valuable workloads, and decide when to scale.*
 
 CCC 由 7 个遵循 [Agent Skills 规范](https://agentskills.io/specification)的 `SKILL.md` 组成。它辅助分析和决策，不以用完 Universal Credits（UC）为目标，也不会自行连接 OCI 账户、修改资源或执行迁移。
 
@@ -31,11 +31,11 @@ CCC 由 7 个遵循 [Agent Skills 规范](https://agentskills.io/specification)�
 
 ### 模拟案例
 
-> **模拟案例：**用 `ccc` 做全流程分析。某连锁零售集团的 OCI UC 年框为 200 万元，合同有效期 12 个月，已过 8 个月，已核销 68 万元。海外电商运行在 AWS，计划在新加坡试点多语言导购，国内交易主数据不得出境。请区分已知事实、用量估算和待确认项，并列出扩大试点的条件。
+> **模拟案例：**用 `ccc` 做全流程分析。某连锁零售集团的 OCI UC 年度承诺为 20 万美元，合同有效期 12 个月，已过 8 个月，已核销 6.8 万美元。电商业务目前运行在 AWS，计划在目标 OCI Region 试点多语言导购。交易主数据与个人数据须留在指定数据域，试点只使用获批的商品资料。请区分已知事实、用量估算和待确认项，并列出扩大试点的条件。
 
-默认输出：**UC 健康度与卡点 → 场景、架构和计费项 → 六页 QBR 大纲**。这里的 68 万元只能用于看核销进度；没有账单明细就不推断费用归属。可评估用获批的海外资料做 RAG，再用试点的业务指标和实际用量判断是否扩量。模拟数据不代表真实客户、计费或上线成果。
+默认输出：**UC 健康度与卡点 → 场景、架构和计费项 → 六页 QBR 大纲**。这里的 6.8 万美元只能用于看核销进度；没有账单明细就不推断费用归属。可评估用获批的商品资料做 RAG，再用试点的业务指标和实际用量判断是否扩量。模拟数据不代表真实客户、计费或上线成果。
 
-只给一句「客户想出海，帮我看看」也可以测试澄清分支。CCC 根据 **UC 合同与进度、目标区域、当前承载环境、业务目标或数据限制**四类事实判断；**不足两类**时，先问 3–4 个具体问题，而不是编造方案。
+只给一句「客户想扩大 OCI 用量，帮我看看」也可以测试澄清分支。CCC 根据 **UC 合同与进度、目标区域、当前承载环境、业务目标或数据限制**四类事实判断；**不足两类**时，先问 3–4 个具体问题，而不是编造方案。
 
 ## 为什么使用 CCC
 
@@ -64,9 +64,9 @@ CCC 由 7 个遵循 [Agent Skills 规范](https://agentskills.io/specification)�
 
 ### 专项调用示例
 
-- **账单溯源：**「用 `ccc` 拆解这份脱敏的 OCI 费用 CSV，按新加坡 Region、Compartment、Service 和标签找出费用归属。」→ `trace-cloud-cost`
-- **竞品防御：**「用 `ccc` 对比客户收到的 AWS 新加坡报价，按相同流量、归档恢复要求和合同周期算 TCO。」→ `counter-competitor`
-- **迁移规划：**「用 `ccc` 规划将 AWS RDS MySQL 迁往新加坡 OCI，列出停写窗口、CDC 校验、目标端开始写入后的回滚条件和迁移期消耗。」→ `plan-migration`
+- **账单溯源：**「用 `ccc` 拆解这份脱敏的 OCI 费用 CSV，按 Region、Compartment、Service 和标签找出费用归属。」→ `trace-cloud-cost`
+- **竞品防御：**「用 `ccc` 对比客户收到的同区域 AWS 报价，按相同流量、归档恢复要求和合同周期算 TCO。」→ `counter-competitor`
+- **迁移规划：**「用 `ccc` 规划将 AWS RDS MySQL 迁往目标 OCI Region，列出停写窗口、CDC 校验、目标端开始写入后的回滚条件和迁移期消耗。」→ `plan-migration`
 
 ## 仓库结构
 
