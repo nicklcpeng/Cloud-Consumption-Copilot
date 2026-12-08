@@ -58,9 +58,9 @@ CCC 由 7 个遵循 [Agent Skills 规范](https://agentskills.io/specification)�
 | 共享核心 | [`scan-consumption`](.agents/skills/scan-consumption/SKILL.md) | UC 健康度表、合同进度与核销缺口、到期风险、运维与资源就绪度 |
 | 共享核心 | [`match-usecase`](.agents/skills/match-usecase/SKILL.md) | 分档场景、Mermaid 双中心架构、资源与月度 UC 预估、数据及切流护栏 |
 | 共享核心 | [`pitch-qbr`](.agents/skills/pitch-qbr/SKILL.md) | 面向 CIO／CFO 的六页 QBR **大纲**、商业测算与异议应答 |
-| SE 专项 | [`trace-cloud-cost`](.agents/skills/trace-cloud-cost/SKILL.md) | 从已发生的 OCI 费用追溯服务、工作负载和团队，分开列出证据与待核查线索 |
-| Sales 专项 | [`counter-competitor`](.agents/skills/counter-competitor/SKILL.md) | 友商同口径 TCO、可验证的预算置换建议、CTO／CFO 对话要点 |
-| 迁移专项 | [`plan-migration`](.agents/skills/plan-migration/SKILL.md) | 工具选型与四阶段手册：网络和环境 → 全量导入与 CDC → 双轨只读校验 → 切流与回滚 |
+| 专项 | [`trace-cloud-cost`](.agents/skills/trace-cloud-cost/SKILL.md) | 从已发生的 OCI 费用追溯服务、工作负载和团队，分开列出证据与待核查线索 |
+| 专项 | [`counter-competitor`](.agents/skills/counter-competitor/SKILL.md) | 友商同口径 TCO、可验证的预算置换建议、CTO／CFO 对话要点 |
+| 专项 | [`plan-migration`](.agents/skills/plan-migration/SKILL.md) | 工具选型与四阶段手册：网络和环境 → 全量导入与 CDC → 双轨只读校验 → 切流与回滚 |
 
 ### 专项调用示例
 
