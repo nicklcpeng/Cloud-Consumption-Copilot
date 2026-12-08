@@ -1,6 +1,6 @@
 # Cloud Consumption Copilot (CCC)
 
-**面向所有企业的 OCI 云消耗分析与规划助手。** CCC 把客户需求、合同进度和账单明细转化为消耗诊断、工作负载方案和决策建议，帮助团队判断：现有消耗花在哪，新增消耗从哪来，什么证据支持扩大用量。
+**面向企业的 OCI 云消耗分析与规划助手。** CCC 把客户需求、合同进度和账单明细转化为消耗诊断、工作负载方案和决策建议，帮助团队判断：现有消耗花在哪，新增消耗从哪来，什么证据支持扩大用量。
 
 *An Agent Skills suite for OCI Sales and Solution Engineers to help enterprises explain current spend, identify valuable workloads, and decide when to scale.*
 
